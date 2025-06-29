@@ -1,8 +1,7 @@
-import { Card, CardContent } from "@/components/ui/card";
+
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Shield, Twitter, ExternalLink, Star } from "lucide-react";
-import Image from "next/image";
+import { Star } from "lucide-react";
 import { CheckCircle2, User, Globe } from "lucide-react";
 
 export interface Goddess {
