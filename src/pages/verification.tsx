@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import Head from "next/head";
 import Header from "@/components/Header";
@@ -220,54 +221,27 @@ export default function VerificationPage() {
                         />
                       </div>
 
-                      {/* File Uploads */}
-                      <div className="space-y-6">
-                        <div className="space-y-2">
-                          <label className="text-sm font-medium">{t("verification.form.idUpload")}</label>
-                          <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-6 text-center hover:border-primary/50 transition-colors">
-                            <Upload className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-                            <p className="text-sm text-muted-foreground mb-1">{t("verification.form.idUploadDesc")}</p>
-                            <Button variant="outline" size="sm" type="button">
-                              <Upload className="h-4 w-4 mr-2" />
-                              Upload ID
-                            </Button>
-                          </div>
-                        </div>
-
-                        <div className="space-y-2">
-                          <label className="text-sm font-medium">{t("verification.form.selfieUpload")}</label>
-                          <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-6 text-center hover:border-primary/50 transition-colors">
-                            <Upload className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-                            <p className="text-sm text-muted-foreground mb-1">{t("verification.form.selfieUploadDesc")}</p>
-                            <Button variant="outline" size="sm" type="button">
-                              <Upload className="h-4 w-4 mr-2" />
-                              Upload Selfie
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-
                       {/* File Upload */}
                       <div className="space-y-4">
                         <div className="space-y-2">
                           <label className="text-sm font-medium">{t("verification.form.selfieUpload")}</label>
                           <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-8 text-center hover:border-primary/50 transition-colors">
                             <Upload className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                            <h4 className="font-semibold text-lg mb-2">Verificatie Selfie</h4>
+                            <h4 className="font-semibold text-lg mb-2">{t("verification.form.selfieTitle")}</h4>
                             <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto">
                               {t("verification.form.selfieUploadDesc")}
                             </p>
                             <div className="bg-muted/50 rounded-lg p-4 mb-4 max-w-md mx-auto">
                               <p className="text-xs text-muted-foreground mb-2">
-                                <strong>Voorbeeld:</strong>
+                                <strong>{t("verification.form.selfieExampleTitle")}</strong>
                               </p>
                               <p className="text-xs text-muted-foreground">
-                                Neem een selfie waarbij je duidelijk zichtbaar bent en houd een papiertje vast met "FindomCheck" erop geschreven. Zorg ervoor dat zowel je gezicht als het papiertje goed leesbaar zijn.
+                                {t("verification.form.selfieExampleDesc")}
                               </p>
                             </div>
                             <Button variant="outline" size="lg" type="button" className="gap-2">
                               <Upload className="h-5 w-5" />
-                              Upload Selfie met FindomCheck
+                              {t("verification.form.selfieUploadButton")}
                             </Button>
                           </div>
                         </div>
