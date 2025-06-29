@@ -11,7 +11,7 @@ export interface Goddess {
   username: string;
   avatar_url: string;
   verified: boolean;
-  rating: number;
+  rating: number | null;
   specialties: string[];
   description: string;
   twitter_url: string;
@@ -46,10 +46,12 @@ export default function GoddessCard({ goddess }: GoddessCardProps) {
       <div className="p-5 flex-grow flex flex-col">
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-xl font-bold text-foreground">{goddess.name}</h3>
-          <div className="flex items-center gap-1 text-sm text-amber-400">
-            <Star className="h-4 w-4 fill-current" />
-            <span>{goddess.rating.toFixed(1)}</span>
-          </div>
+          {goddess.rating && (
+            <div className="flex items-center gap-1 text-sm text-amber-400">
+              <Star className="h-4 w-4 fill-current" />
+              <span>{goddess.rating.toFixed(1)}</span>
+            </div>
+          )}
         </div>
         
         <a 
