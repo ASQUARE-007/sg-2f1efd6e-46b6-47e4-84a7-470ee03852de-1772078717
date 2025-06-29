@@ -2,8 +2,12 @@
 import { Button } from "@/components/ui/button";
 import { Shield, Twitter, Menu, Search } from "lucide-react";
 import Link from "next/link";
+import { useLanguage } from "@/contexts/LanguageContext";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 export default function Header() {
+  const { t } = useLanguage();
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
@@ -15,13 +19,13 @@ export default function Header() {
           
           <nav className="hidden md:flex items-center gap-6">
             <Link href="/goddesses" className="text-sm font-medium hover:text-primary transition-colors">
-              Verified Goddesses
+              {t("header.verifiedGoddesses")}
             </Link>
             <Link href="/verification" className="text-sm font-medium hover:text-primary transition-colors">
-              Get Verified
+              {t("header.getVerified")}
             </Link>
             <Link href="/about" className="text-sm font-medium hover:text-primary transition-colors">
-              About
+              {t("header.about")}
             </Link>
           </nav>
         </div>
@@ -31,20 +35,22 @@ export default function Header() {
             <Search className="h-4 w-4 text-muted-foreground" />
             <input 
               type="text" 
-              placeholder="Search goddesses..." 
+              placeholder={t("header.searchPlaceholder")}
               className="bg-muted/50 border-0 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
           
+          <LanguageSwitcher />
+          
           <Link href="https://x.com/findomcheck" target="_blank" rel="noopener noreferrer">
             <Button variant="outline" size="sm" className="gap-2">
               <Twitter className="h-4 w-4" />
-              Follow Us
+              {t("header.followUs")}
             </Button>
           </Link>
           
           <Button className="hidden md:inline-flex">
-            Apply for Verification
+            {t("header.applyVerification")}
           </Button>
           
           <Button variant="ghost" size="sm" className="md:hidden">

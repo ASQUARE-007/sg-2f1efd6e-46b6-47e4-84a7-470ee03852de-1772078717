@@ -1,4 +1,3 @@
-
 import { createContext, useContext, useState, useEffect } from "react";
 import { translations, Language, TranslationKey } from "@/lib/translations";
 
@@ -9,18 +8,22 @@ interface LanguageContextType {
 }
 
 const LanguageContext = createContext<LanguageContextType>({
-  language: "en",
+  language: "nl",
   setLanguage: () => {},
   t: (key: TranslationKey) => key,
 });
 
 export default function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>("nl");
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem("language") as Language;
     if (savedLanguage && (savedLanguage === "en" || savedLanguage === "nl")) {
       setLanguage(savedLanguage);
+    } else {
+      // Set Dutch as default if no saved language
+      setLanguage("nl");
+      localStorage.setItem("language", "nl");
     }
   }, []);
 

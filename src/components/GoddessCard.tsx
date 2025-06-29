@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Star } from "lucide-react";
 import { CheckCircle2, User, Globe } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export interface Goddess {
   id: string;
@@ -23,6 +24,8 @@ interface GoddessCardProps {
 }
 
 export default function GoddessCard({ goddess }: GoddessCardProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="bg-card border rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 transition-shadow duration-300 flex flex-col h-full">
       <div className="relative">
@@ -36,7 +39,7 @@ export default function GoddessCard({ goddess }: GoddessCardProps) {
           {goddess.verified && (
             <Badge variant="default" className="bg-green-500 hover:bg-green-600 text-white gap-1.5 pl-2 pr-2.5">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              Verified
+              {t("goddess.verified")}
             </Badge>
           )}
         </div>
@@ -77,7 +80,7 @@ export default function GoddessCard({ goddess }: GoddessCardProps) {
         <div className="mt-auto pt-4 border-t border-border/20 flex items-center justify-between gap-3">
           <Button variant="default" size="sm" className="w-full gap-2">
             <User className="h-4 w-4" />
-            View Profile
+            {t("goddess.viewProfile")}
           </Button>
           {goddess.website_url && (
             <Button variant="outline" size="sm" asChild>
