@@ -247,6 +247,32 @@ export default function VerificationPage() {
                         </div>
                       </div>
 
+                      {/* File Upload */}
+                      <div className="space-y-4">
+                        <div className="space-y-2">
+                          <label className="text-sm font-medium">{t("verification.form.selfieUpload")}</label>
+                          <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-8 text-center hover:border-primary/50 transition-colors">
+                            <Upload className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                            <h4 className="font-semibold text-lg mb-2">Verificatie Selfie</h4>
+                            <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto">
+                              {t("verification.form.selfieUploadDesc")}
+                            </p>
+                            <div className="bg-muted/50 rounded-lg p-4 mb-4 max-w-md mx-auto">
+                              <p className="text-xs text-muted-foreground mb-2">
+                                <strong>Voorbeeld:</strong>
+                              </p>
+                              <p className="text-xs text-muted-foreground">
+                                Neem een selfie waarbij je duidelijk zichtbaar bent en houd een papiertje vast met "FindomCheck" erop geschreven. Zorg ervoor dat zowel je gezicht als het papiertje goed leesbaar zijn.
+                              </p>
+                            </div>
+                            <Button variant="outline" size="lg" type="button" className="gap-2">
+                              <Upload className="h-5 w-5" />
+                              Upload Selfie met FindomCheck
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+
                       {/* Terms and Submit */}
                       <div className="space-y-4">
                         <div className="flex items-center space-x-2">
