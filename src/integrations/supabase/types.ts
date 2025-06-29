@@ -10,16 +10,66 @@ export type Json =
 export interface Database {
   public: {
     Tables: {
-      // Add your tables here
+      goddesses: {
+        Row: {
+          id: string
+          name: string
+          username: string
+          avatar_url: string | null
+          verified: boolean
+          rating: number | null
+          specialties: string[] | null
+          description: string | null
+          twitter_url: string | null
+          website_url: string | null
+          verified_at: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          username: string
+          avatar_url?: string | null
+          verified?: boolean
+          rating?: number | null
+          specialties?: string[] | null
+          description?: string | null
+          twitter_url?: string | null
+          website_url?: string | null
+          verified_at?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          username?: string
+          avatar_url?: string | null
+          verified?: boolean
+          rating?: number | null
+          specialties?: string[] | null
+          description?: string | null
+          twitter_url?: string | null
+          website_url?: string | null
+          verified_at?: string | null
+          created_at?: string
+        }
+      }
     }
     Views: {
-      // Add your views here
+      // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+      [_ in never]: never
     }
     Functions: {
-      // Add your functions here
+      // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+      [_ in never]: never
     }
     Enums: {
-      // Add your enums here
+      // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+      [_ in never]: never
     }
   }
 }

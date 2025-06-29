@@ -2,53 +2,35 @@ import React from "react";
 import Head from "next/head";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
-import GoddessCard from "@/components/GoddessCard";
+import GoddessCard, { Goddess } from "@/components/GoddessCard";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Shield, Twitter, TrendingUp, Users } from "lucide-react";
+import { GetServerSideProps } from "next";
+import { supabase } from "@/integrations/supabase/client";
 
-const mockGoddesses = [
-  {
-    id: "1",
-    name: "Mistress Aria",
-    username: "mistress_aria",
-    avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
-    verified: true,
-    rating: 4.9,
-    specialties: ["Financial Domination", "Humiliation", "Worship"],
-    description: "Experienced Goddess specializing in financial domination and psychological control. Serving devoted subs for over 5 years.",
-    twitterUrl: "https://twitter.com/mistress_aria",
-    websiteUrl: "https://mistressaria.com",
-    verifiedDate: "2024-01-15"
-  },
-  {
-    id: "2",
-    name: "Goddess Luna",
-    username: "goddess_luna",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face",
-    verified: true,
-    rating: 4.8,
-    specialties: ["Femdom", "Sissy Training", "CBT"],
-    description: "Strict and demanding Goddess who knows how to break and rebuild her submissives into perfect servants.",
-    twitterUrl: "https://twitter.com/goddess_luna",
-    verifiedDate: "2024-02-20"
-  },
-  {
-    id: "3",
-    name: "Lady Victoria",
-    username: "lady_victoria",
-    avatar: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=400&h=400&fit=crop&crop=face",
-    verified: true,
-    rating: 4.7,
-    specialties: ["Blackmail", "Findom", "Mind Control"],
-    description: "Sophisticated Goddess with a taste for the finer things in life. Your wallet will thank you for serving me.",
-    twitterUrl: "https://twitter.com/lady_victoria",
-    websiteUrl: "https://ladyvictoria.net",
-    verifiedDate: "2024-03-10"
+export const getServerSideProps: GetServerSideProps = async () => {
+  const {  goddesses, error } = await supabase
+    .from("goddesses")
+    .select("*")
+    .limit(3);
+
+  if (error) {
+    console.error("Error fetching goddesses:", error);
+    return { props: { goddesses: [] } };
   }
-];
 
-export default function Home() {
+  return {
+    props: {
+      goddesses,
+    },
+  };
+};
+
+interface HomeProps {
+  goddesses: Goddess[];
+}
+
+export default function Home({ goddesses }: HomeProps) {
   return (
     <>
       <Head>
@@ -81,7 +63,7 @@ export default function Home() {
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {mockGoddesses.map((goddess) => (
+                {goddesses.map((goddess) => (
                   <GoddessCard key={goddess.id} goddess={goddess} />
                 ))}
               </div>
