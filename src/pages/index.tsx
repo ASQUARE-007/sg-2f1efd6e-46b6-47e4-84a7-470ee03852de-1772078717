@@ -9,7 +9,7 @@ import { GetServerSideProps } from "next";
 import { supabase } from "@/integrations/supabase/client";
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const {  goddesses, error } = await supabase
+  const { data: goddesses, error } = await supabase
     .from("goddesses")
     .select("*")
     .limit(3);
@@ -21,7 +21,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
 
   return {
     props: {
-      goddesses,
+      goddesses: goddesses || [],
     },
   };
 };
