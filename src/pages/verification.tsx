@@ -10,6 +10,25 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Shield, CheckCircle2, Upload, User, Clock, FileCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
+const RequirementItem = ({ children }: { children: React.ReactNode }) => (
+  <div className="flex items-start gap-3">
+    <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0" />
+    <p className="text-sm text-muted-foreground">{children}</p>
+  </div>
+);
+
+const ProcessStep = ({ number, title, description }: { number: number; title: string; description: string }) => (
+  <div className="flex items-start gap-3">
+    <div className="flex items-center justify-center w-8 h-8 bg-primary/10 text-primary rounded-full text-sm font-semibold">
+      {number}
+    </div>
+    <div>
+      <h4 className="font-semibold text-sm mb-1">{title}</h4>
+      <p className="text-xs text-muted-foreground">{description}</p>
+    </div>
+  </div>
+);
+
 export default function VerificationPage() {
   const { t } = useLanguage();
   const [formData, setFormData] = useState({
@@ -31,7 +50,6 @@ export default function VerificationPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
     console.log("Form submitted:", formData);
   };
 
@@ -48,7 +66,6 @@ export default function VerificationPage() {
         
         <main className="py-16">
           <div className="container max-w-6xl">
-            {/* Hero Section */}
             <div className="text-center mb-16">
               <div className="flex items-center justify-center mb-6">
                 <Shield className="h-16 w-16 text-primary" />
@@ -65,7 +82,6 @@ export default function VerificationPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {/* Requirements Sidebar */}
               <div className="lg:col-span-1">
                 <Card className="sticky top-8">
                   <CardHeader>
@@ -75,34 +91,13 @@ export default function VerificationPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="flex items-start gap-3">
-                      <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0" />
-                      <p className="text-sm text-muted-foreground">
-                        {t("verification.req1")}
-                      </p>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0" />
-                      <p className="text-sm text-muted-foreground">
-                        {t("verification.req2")}
-                      </p>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0" />
-                      <p className="text-sm text-muted-foreground">
-                        {t("verification.req3")}
-                      </p>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0" />
-                      <p className="text-sm text-muted-foreground">
-                        {t("verification.req4")}
-                      </p>
-                    </div>
+                    <RequirementItem>{t("verification.req1")}</RequirementItem>
+                    <RequirementItem>{t("verification.req2")}</RequirementItem>
+                    <RequirementItem>{t("verification.req3")}</RequirementItem>
+                    <RequirementItem>{t("verification.req4")}</RequirementItem>
                   </CardContent>
                 </Card>
 
-                {/* Process Steps */}
                 <Card className="mt-6">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -111,38 +106,25 @@ export default function VerificationPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-6">
-                    <div className="flex items-start gap-3">
-                      <div className="flex items-center justify-center w-8 h-8 bg-primary/10 text-primary rounded-full text-sm font-semibold">
-                        1
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-sm mb-1">{t("verification.process.step1")}</h4>
-                        <p className="text-xs text-muted-foreground">{t("verification.process.step1Desc")}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <div className="flex items-center justify-center w-8 h-8 bg-primary/10 text-primary rounded-full text-sm font-semibold">
-                        2
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-sm mb-1">{t("verification.process.step2")}</h4>
-                        <p className="text-xs text-muted-foreground">{t("verification.process.step2Desc")}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <div className="flex items-center justify-center w-8 h-8 bg-primary/10 text-primary rounded-full text-sm font-semibold">
-                        3
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-sm mb-1">{t("verification.process.step3")}</h4>
-                        <p className="text-xs text-muted-foreground">{t("verification.process.step3Desc")}</p>
-                      </div>
-                    </div>
+                    <ProcessStep 
+                      number={1} 
+                      title={t("verification.process.step1")} 
+                      description={t("verification.process.step1Desc")} 
+                    />
+                    <ProcessStep 
+                      number={2} 
+                      title={t("verification.process.step2")} 
+                      description={t("verification.process.step2Desc")} 
+                    />
+                    <ProcessStep 
+                      number={3} 
+                      title={t("verification.process.step3")} 
+                      description={t("verification.process.step3Desc")} 
+                    />
                   </CardContent>
                 </Card>
               </div>
 
-              {/* Application Form */}
               <div className="lg:col-span-2">
                 <Card>
                   <CardHeader>
@@ -153,7 +135,6 @@ export default function VerificationPage() {
                   </CardHeader>
                   <CardContent>
                     <form onSubmit={handleSubmit} className="space-y-6">
-                      {/* Basic Information */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <label className="text-sm font-medium">{t("verification.form.name")}</label>
@@ -221,7 +202,6 @@ export default function VerificationPage() {
                         />
                       </div>
 
-                      {/* File Upload */}
                       <div className="space-y-4">
                         <div className="space-y-2">
                           <label className="text-sm font-medium">{t("verification.form.selfieUpload")}</label>
@@ -247,7 +227,6 @@ export default function VerificationPage() {
                         </div>
                       </div>
 
-                      {/* Terms and Submit */}
                       <div className="space-y-4">
                         <div className="flex items-center space-x-2">
                           <Checkbox
