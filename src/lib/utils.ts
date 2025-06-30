@@ -6,7 +6,9 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatDate(dateString: string): string {
-  const date = new Date(dateString);
+  // Appending 'T00:00:00Z' ensures the date is parsed as UTC
+  // which prevents timezone differences between server and client.
+  const date = new Date(`${dateString}T00:00:00Z`);
   const options: Intl.DateTimeFormatOptions = {
     year: 'numeric',
     month: 'long',
