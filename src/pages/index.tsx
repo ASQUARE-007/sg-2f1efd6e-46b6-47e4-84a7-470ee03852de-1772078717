@@ -7,33 +7,50 @@ import HeroSection from "@/components/HeroSection";
 import GoddessCard, { Goddess } from "@/components/GoddessCard";
 import { Button } from "@/components/ui/button";
 import { Shield, Twitter, TrendingUp, Users } from "lucide-react";
-import { GetServerSideProps } from "next";
-import { supabase } from "@/integrations/supabase/client";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-export const getServerSideProps: GetServerSideProps = async () => {
-  const { data: goddesses, error } = await supabase
-    .from("goddesses")
-    .select("*")
-    .limit(3);
-
-  if (error) {
-    console.error("Error fetching goddesses:", error);
-    return { props: { goddesses: [] } };
+const mockGoddesses: Goddess[] = [
+  {
+    id: "1",
+    name: "Goddess Aurora",
+    username: "goddess_aurora",
+    avatar_url: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
+    verified: true,
+    rating: 4.9,
+    specialties: ["Financial Domination", "Humiliation", "Worship"],
+    description: "Experienced financial dominatrix with over 5 years in the lifestyle. Specializing in financial control and psychological domination.",
+    twitter_url: "https://twitter.com/goddess_aurora",
+    website_url: "https://goddessaurora.com",
+    verified_at: "2024-01-15T10:30:00Z"
+  },
+  {
+    id: "2",
+    name: "Mistress Raven",
+    username: "mistress_raven",
+    avatar_url: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face",
+    verified: true,
+    rating: 4.8,
+    specialties: ["Blackmail", "Findom", "Sissy Training"],
+    description: "Strict and demanding mistress who knows how to extract maximum tribute from devoted subs.",
+    twitter_url: "https://twitter.com/mistress_raven",
+    verified_at: "2024-02-20T14:15:00Z"
+  },
+  {
+    id: "3",
+    name: "Princess Luna",
+    username: "princess_luna",
+    avatar_url: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face",
+    verified: true,
+    rating: 4.7,
+    specialties: ["Worship", "Paypig Training", "Luxury Lifestyle"],
+    description: "Young princess who deserves to be spoiled. Expert in turning men into devoted paypigs.",
+    twitter_url: "https://twitter.com/princess_luna",
+    website_url: "https://princessluna.net",
+    verified_at: "2024-03-10T09:45:00Z"
   }
+];
 
-  return {
-    props: {
-      goddesses: goddesses || [],
-    },
-  };
-};
-
-interface HomeProps {
-  goddesses: Goddess[];
-}
-
-export default function Home({ goddesses }: HomeProps) {
+export default function Home() {
   const { t } = useLanguage();
 
   return (
@@ -68,7 +85,7 @@ export default function Home({ goddesses }: HomeProps) {
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {goddesses.map((goddess) => (
+                {mockGoddesses.map((goddess) => (
                   <GoddessCard key={goddess.id} goddess={goddess} />
                 ))}
               </div>
@@ -105,14 +122,18 @@ export default function Home({ goddesses }: HomeProps) {
                   </p>
                   
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <Button size="lg" className="gap-2">
-                      <Shield className="h-5 w-5" />
-                      {t("header.applyVerification")}
+                    <Button size="lg" className="gap-2" asChild>
+                      <Link href="/verification">
+                        <Shield className="h-5 w-5" />
+                        {t("header.applyVerification")}
+                      </Link>
                     </Button>
                     
-                    <Button variant="outline" size="lg" className="gap-2">
-                      <Twitter className="h-5 w-5" />
-                      {t("home.contactOnX")}
+                    <Button variant="outline" size="lg" className="gap-2" asChild>
+                      <a href="https://x.com/findomcheck" target="_blank" rel="noopener noreferrer">
+                        <Twitter className="h-5 w-5" />
+                        {t("home.contactOnX")}
+                      </a>
                     </Button>
                   </div>
                 </div>
