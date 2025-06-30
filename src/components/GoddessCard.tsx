@@ -1,9 +1,9 @@
-
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Shield, Twitter, ExternalLink, Star } from "lucide-react";
 import Image from "next/image";
+import { formatDate } from "@/lib/utils";
 
 interface GoddessCardProps {
   goddess: {
@@ -116,7 +116,7 @@ export default function GoddessCard({ goddess }: GoddessCardProps) {
         {goddess.verified && (
           <div className="mt-4 pt-4 border-t border-border/50">
             <p className="text-xs text-muted-foreground">
-              ✓ Verified by FindomCheck on {new Date(goddess.verifiedDate).toLocaleDateString()}
+              ✓ Verified by FindomCheck on {formatDate(goddess.verifiedDate)}
             </p>
           </div>
         )}
