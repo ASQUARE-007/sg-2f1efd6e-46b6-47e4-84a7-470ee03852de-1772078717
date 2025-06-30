@@ -1,5 +1,6 @@
 import React from "react";
 import Head from "next/head";
+import Link from "next/link";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import GoddessCard from "@/components/GoddessCard";
@@ -188,18 +189,18 @@ export default function Home({ goddesses }: InferGetServerSidePropsType<typeof g
               <div>
                 <h4 className="font-semibold mb-4">Platform</h4>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li><a href="/goddesses" className="hover:text-foreground transition-colors">Browse Goddesses</a></li>
-                  <li><a href="/verification" className="hover:text-foreground transition-colors">Get Verified</a></li>
-                  <li><a href="/about" className="hover:text-foreground transition-colors">About Us</a></li>
+                  <li><Link href="/goddesses" className="hover:text-foreground transition-colors">Browse Goddesses</Link></li>
+                  <li><Link href="/verification" className="hover:text-foreground transition-colors">Get Verified</Link></li>
+                  <li><Link href="/about" className="hover:text-foreground transition-colors">About Us</Link></li>
                 </ul>
               </div>
               
               <div>
                 <h4 className="font-semibold mb-4">Support</h4>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li><a href="/help" className="hover:text-foreground transition-colors">Help Center</a></li>
-                  <li><a href="/guidelines" className="hover:text-foreground transition-colors">Community Guidelines</a></li>
-                  <li><a href="/contact" className="hover:text-foreground transition-colors">Contact</a></li>
+                  <li><Link href="/help" className="hover:text-foreground transition-colors">Help Center</Link></li>
+                  <li><Link href="/guidelines" className="hover:text-foreground transition-colors">Community Guidelines</Link></li>
+                  <li><Link href="/contact" className="hover:text-foreground transition-colors">Contact</Link></li>
                 </ul>
               </div>
             </div>
