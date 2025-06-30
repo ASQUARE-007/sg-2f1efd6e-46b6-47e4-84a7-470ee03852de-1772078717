@@ -1,3 +1,215 @@
-{
-  "file_contents": "import React from \"react\";\nimport Head from \"next/head\";\nimport Header from \"@/components/Header\";\nimport HeroSection from \"@/components/HeroSection\";\nimport GoddessCard from \"@/components/GoddessCard\";\nimport { Button } from \"@/components/ui/button\";\nimport { Shield, Twitter, TrendingUp, Users } from \"lucide-react\";\nimport type { GetServerSideProps, InferGetServerSidePropsType } from 'next';\n\n// Define the type for a single goddess\ninterface Goddess {\n  id: string;\n  name: string;\n  username: string;\n  avatar: string;\n  verified: boolean;\n  rating: number;\n  specialties: string[];\n  description: string;\n  twitterUrl?: string;\n  websiteUrl?: string;\n  verifiedDate: string;\n}\n\n// Mock data - in a real app, this would come from a database\nconst mockGoddesses: Goddess[] = [\n  {\n    id: \"1\",\n    name: \"Mistress Aria\",\n    username: \"mistress_aria\",\n    avatar: \"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop&crop=faces\",\n    verified: true,\n    rating: 4.9,\n    specialties: [\"Financial Domination\", \"Humiliation\", \"Worship\"],\n    description: \"Experienced Goddess specializing in financial domination and psychological control. Serving devoted subs for over 5 years.\",\n    twitterUrl: \"https://twitter.com/mistress_aria\",\n    websiteUrl: \"https://mistressaria.com\",\n    verifiedDate: \"2024-01-15\"\n  },\n  {\n    id: \"2\",\n    name: \"Goddess Luna\",\n    username: \"goddess_luna\",\n    avatar: \"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=faces\",\n    verified: true,\n    rating: 4.8,\n    specialties: [\"Femdom\", \"Sissy Training\", \"CBT\"],\n    description: \"Strict and demanding Goddess who knows how to break and rebuild her submissives into perfect servants.\",\n    twitterUrl: \"https://twitter.com/goddess_luna\",\n    verifiedDate: \"2024-02-20\"\n  },\n  {\n    id: \"3\",\n    name: \"Lady Victoria\",\n    username: \"lady_victoria\",\n    avatar: \"https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=400&h=400&fit=crop&crop=faces\",\n    verified: true,\n    rating: 4.7,\n    specialties: [\"Blackmail\", \"Findom\", \"Mind Control\"],\n    description: \"Sophisticated Goddess with a taste for the finer things in life. Your wallet will thank you for serving me.\",\n    twitterUrl: \"https://twitter.com/lady_victoria\",\n    websiteUrl: \"https://ladyvictoria.net\",\n    verifiedDate: \"2024-03-10\"\n  }\n];\n\nexport const getServerSideProps: GetServerSideProps<{ goddesses: Goddess[] }> = async () => {\n  // In a real application, you would fetch this data from your database (e.g., Supabase)\n  // For now, we're returning the mock data to demonstrate SSR.\n  const goddesses = mockGoddesses;\n  return {\n    props: {\n      goddesses,\n    },\n  };\n};\n\nexport default function Home({ goddesses }: InferGetServerSidePropsType<typeof getServerSideProps>) {\n  return (\n    <>\n      <Head>\n        <title>FindomCheck - Verified BDSM Goddesses Platform</title>\n        <meta name=\"description\" content=\"The premier verification platform for BDSM Goddesses. Discover authentic, verified dominants who have been thoroughly vetted by our community.\" />\n        <meta name=\"keywords\" content=\"BDSM, Findom, Goddess, Verification, Dominatrix, Femdom\" />\n        <link rel=\"icon\" href=\"/favicon.ico\" />\n      </Head>\n      \n      <div className=\"min-h-screen bg-background\">\n        <Header />\n        \n        <main>\n          <HeroSection />\n          \n          <section className=\"py-16 bg-muted/30\">\n            <div className=\"container\">\n              <div className=\"flex items-center justify-between mb-8\">\n                <div>\n                  <h2 className=\"text-3xl font-bold mb-2\">Featured Verified Goddesses</h2>\n                  <p className=\"text-muted-foreground\">\n                    Discover our most highly rated and recently verified Goddesses\n                  </p>\n                </div>\n                \n                <Button variant=\"outline\" className=\"gap-2\">\n                  <TrendingUp className=\"h-4 w-4\" />\n                  View All\n                </Button>\n              </div>\n              \n              <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6\">\n                {goddesses.map((goddess) => (\n                  <GoddessCard key={goddess.id} goddess={goddess} />\n                ))}\n              </div>\n            </div>\n          </section>\n          \n          <section className=\"py-16\">\n            <div className=\"container\">\n              <div className=\"max-w-4xl mx-auto text-center\">\n                <h2 className=\"text-3xl font-bold mb-6\">Why Choose FindomCheck?</h2>\n                \n                <div className=\"grid grid-cols-1 md:grid-cols-2 gap-8 mb-12\">\n                  <div className=\"p-6 rounded-lg bg-card border\">\n                    <Shield className=\"h-12 w-12 text-primary mx-auto mb-4\" />\n                    <h3 className=\"text-xl font-semibold mb-3\">Rigorous Verification</h3>\n                    <p className=\"text-muted-foreground\">\n                      Every Goddess undergoes our comprehensive verification process, \n                      including identity confirmation and community validation.\n                    </p>\n                  </div>\n                  \n                  <div className=\"p-6 rounded-lg bg-card border\">\n                    <Users className=\"h-12 w-12 text-primary mx-auto mb-4\" />\n                    <h3 className=\"text-xl font-semibold mb-3\">Community Driven</h3>\n                    <p className=\"text-muted-foreground\">\n                      Our platform is built by and for the BDSM community, \n                      ensuring authentic connections and experiences.\n                    </p>\n                  </div>\n                </div>\n                \n                <div className=\"bg-gradient-to-r from-pink-500/10 to-purple-500/10 rounded-lg p-8 border\">\n                  <h3 className=\"text-2xl font-bold mb-4\">Ready to Get Verified?</h3>\n                  <p className=\"text-muted-foreground mb-6\">\n                    Join our exclusive community of verified Goddesses and connect with devoted submissives.\n                  </p>\n                  \n                  <div className=\"flex flex-col sm:flex-row items-center justify-center gap-4\">\n                    <Button size=\"lg\" className=\"gap-2\">\n                      <Shield className=\"h-5 w-5\" />\n                      Apply for Verification\n                    </Button>\n                    \n                    <Button variant=\"outline\" size=\"lg\" className=\"gap-2\">\n                      <Twitter className=\"h-5 w-5\" />\n                      Contact on X\n                    </Button>\n                  </div>\n                </div>\n              </div>\n            </div>\n          </section>\n        </main>\n        \n        <footer className=\"border-t py-12 bg-muted/30\">\n          <div className=\"container\">\n            <div className=\"grid grid-cols-1 md:grid-cols-4 gap-8\">\n              <div className=\"col-span-1 md:col-span-2\">\n                <div className=\"flex items-center gap-2 mb-4\">\n                  <Shield className=\"h-6 w-6 text-primary\" />\n                  <span className=\"text-xl font-bold gradient-text\">FindomCheck</span>\n                </div>\n                <p className=\"text-muted-foreground mb-4\">\n                  The premier verification platform for BDSM Goddesses. \n                  Building trust and authenticity in the community.\n                </p>\n                <div className=\"flex items-center gap-4\">\n                  <Button variant=\"outline\" size=\"sm\" className=\"gap-2\" asChild>\n                    <a href=\"https://x.com/findomcheck\" target=\"_blank\" rel=\"noopener noreferrer\">\n                      <Twitter className=\"h-4 w-4\" />\n                      Follow Us\n                    </a>\n                  </Button>\n                </div>\n              </div>\n              \n              <div>\n                <h4 className=\"font-semibold mb-4\">Platform</h4>\n                <ul className=\"space-y-2 text-sm text-muted-foreground\">\n                  <li><a href=\"/goddesses\" className=\"hover:text-foreground transition-colors\">Browse Goddesses</a></li>\n                  <li><a href=\"/verification\" className=\"hover:text-foreground transition-colors\">Get Verified</a></li>\n                  <li><a href=\"/about\" className=\"hover:text-foreground transition-colors\">About Us</a></li>\n                </ul>\n              </div>\n              \n              <div>\n                <h4 className=\"font-semibold mb-4\">Support</h4>\n                <ul className=\"space-y-2 text-sm text-muted-foreground\">\n                  <li><a href=\"/help\" className=\"hover:text-foreground transition-colors\">Help Center</a></li>\n                  <li><a href=\"/guidelines\" className=\"hover:text-foreground transition-colors\">Community Guidelines</a></li>\n                  <li><a href=\"/contact\" className=\"hover:text-foreground transition-colors\">Contact</a></li>\n                </ul>\n              </div>\n            </div>\n            \n            <div className=\"border-t mt-8 pt-8 text-center text-sm text-muted-foreground\">\n              <p>&copy; 2024 FindomCheck. All rights reserved. | Building trust in the BDSM community.</p>\n            </div>\n          </div>\n        </footer>\n      </div>\n    </>\n  );\n}\n"
+import React from "react";
+import Head from "next/head";
+import Header from "@/components/Header";
+import HeroSection from "@/components/HeroSection";
+import GoddessCard from "@/components/GoddessCard";
+import { Button } from "@/components/ui/button";
+import { Shield, Twitter, TrendingUp, Users } from "lucide-react";
+import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
+
+// Define the type for a single goddess
+interface Goddess {
+  id: string;
+  name: string;
+  username: string;
+  avatar: string;
+  verified: boolean;
+  rating: number;
+  specialties: string[];
+  description: string;
+  twitterUrl?: string;
+  websiteUrl?: string;
+  verifiedDate: string;
+}
+
+// Mock data - in a real app, this would come from a database
+const mockGoddesses: Goddess[] = [
+  {
+    id: "1",
+    name: "Mistress Aria",
+    username: "mistress_aria",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop&crop=faces",
+    verified: true,
+    rating: 4.9,
+    specialties: ["Financial Domination", "Humiliation", "Worship"],
+    description: "Experienced Goddess specializing in financial domination and psychological control. Serving devoted subs for over 5 years.",
+    twitterUrl: "https://twitter.com/mistress_aria",
+    websiteUrl: "https://mistressaria.com",
+    verifiedDate: "2024-01-15"
+  },
+  {
+    id: "2",
+    name: "Goddess Luna",
+    username: "goddess_luna",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=faces",
+    verified: true,
+    rating: 4.8,
+    specialties: ["Femdom", "Sissy Training", "CBT"],
+    description: "Strict and demanding Goddess who knows how to break and rebuild her submissives into perfect servants.",
+    twitterUrl: "https://twitter.com/goddess_luna",
+    verifiedDate: "2024-02-20"
+  },
+  {
+    id: "3",
+    name: "Lady Victoria",
+    username: "lady_victoria",
+    avatar: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=400&h=400&fit=crop&crop=faces",
+    verified: true,
+    rating: 4.7,
+    specialties: ["Blackmail", "Findom", "Mind Control"],
+    description: "Sophisticated Goddess with a taste for the finer things in life. Your wallet will thank you for serving me.",
+    twitterUrl: "https://twitter.com/lady_victoria",
+    websiteUrl: "https://ladyvictoria.net",
+    verifiedDate: "2024-03-10"
+  }
+];
+
+export const getServerSideProps: GetServerSideProps<{ goddesses: Goddess[] }> = async () => {
+  // In a real application, you would fetch this data from your database (e.g., Supabase)
+  // For now, we're returning the mock data to demonstrate SSR.
+  const goddesses = mockGoddesses;
+  return {
+    props: {
+      goddesses,
+    },
+  };
+};
+
+export default function Home({ goddesses }: InferGetServerSidePropsType<typeof getServerSideProps>) {
+  return (
+    <>
+      <Head>
+        <title>FindomCheck - Verified BDSM Goddesses Platform</title>
+        <meta name="description" content="The premier verification platform for BDSM Goddesses. Discover authentic, verified dominants who have been thoroughly vetted by our community." />
+        <meta name="keywords" content="BDSM, Findom, Goddess, Verification, Dominatrix, Femdom" />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
+      
+      <div className="min-h-screen bg-background">
+        <Header />
+        
+        <main>
+          <HeroSection />
+          
+          <section className="py-16 bg-muted/30">
+            <div className="container">
+              <div className="flex items-center justify-between mb-8">
+                <div>
+                  <h2 className="text-3xl font-bold mb-2">Featured Verified Goddesses</h2>
+                  <p className="text-muted-foreground">
+                    Discover our most highly rated and recently verified Goddesses
+                  </p>
+                </div>
+                
+                <Button variant="outline" className="gap-2">
+                  <TrendingUp className="h-4 w-4" />
+                  View All
+                </Button>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {goddesses.map((goddess) => (
+                  <GoddessCard key={goddess.id} goddess={goddess} />
+                ))}
+              </div>
+            </div>
+          </section>
+          
+          <section className="py-16">
+            <div className="container">
+              <div className="max-w-4xl mx-auto text-center">
+                <h2 className="text-3xl font-bold mb-6">Why Choose FindomCheck?</h2>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                  <div className="p-6 rounded-lg bg-card border">
+                    <Shield className="h-12 w-12 text-primary mx-auto mb-4" />
+                    <h3 className="text-xl font-semibold mb-3">Rigorous Verification</h3>
+                    <p className="text-muted-foreground">
+                      Every Goddess undergoes our comprehensive verification process, 
+                      including identity confirmation and community validation.
+                    </p>
+                  </div>
+                  
+                  <div className="p-6 rounded-lg bg-card border">
+                    <Users className="h-12 w-12 text-primary mx-auto mb-4" />
+                    <h3 className="text-xl font-semibold mb-3">Community Driven</h3>
+                    <p className="text-muted-foreground">
+                      Our platform is built by and for the BDSM community, 
+                      ensuring authentic connections and experiences.
+                    </p>
+                  </div>
+                </div>
+                
+                <div className="bg-gradient-to-r from-pink-500/10 to-purple-500/10 rounded-lg p-8 border">
+                  <h3 className="text-2xl font-bold mb-4">Ready to Get Verified?</h3>
+                  <p className="text-muted-foreground mb-6">
+                    Join our exclusive community of verified Goddesses and connect with devoted submissives.
+                  </p>
+                  
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <Button size="lg" className="gap-2">
+                      <Shield className="h-5 w-5" />
+                      Apply for Verification
+                    </Button>
+                    
+                    <Button variant="outline" size="lg" className="gap-2">
+                      <Twitter className="h-5 w-5" />
+                      Contact on X
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+        
+        <footer className="border-t py-12 bg-muted/30">
+          <div className="container">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+              <div className="col-span-1 md:col-span-2">
+                <div className="flex items-center gap-2 mb-4">
+                  <Shield className="h-6 w-6 text-primary" />
+                  <span className="text-xl font-bold gradient-text">FindomCheck</span>
+                </div>
+                <p className="text-muted-foreground mb-4">
+                  The premier verification platform for BDSM Goddesses. 
+                  Building trust and authenticity in the community.
+                </p>
+                <div className="flex items-center gap-4">
+                  <Button variant="outline" size="sm" className="gap-2" asChild>
+                    <a href="https://x.com/findomcheck" target="_blank" rel="noopener noreferrer">
+                      <Twitter className="h-4 w-4" />
+                      Follow Us
+                    </a>
+                  </Button>
+                </div>
+              </div>
+              
+              <div>
+                <h4 className="font-semibold mb-4">Platform</h4>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li><a href="/goddesses" className="hover:text-foreground transition-colors">Browse Goddesses</a></li>
+                  <li><a href="/verification" className="hover:text-foreground transition-colors">Get Verified</a></li>
+                  <li><a href="/about" className="hover:text-foreground transition-colors">About Us</a></li>
+                </ul>
+              </div>
+              
+              <div>
+                <h4 className="font-semibold mb-4">Support</h4>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li><a href="/help" className="hover:text-foreground transition-colors">Help Center</a></li>
+                  <li><a href="/guidelines" className="hover:text-foreground transition-colors">Community Guidelines</a></li>
+                  <li><a href="/contact" className="hover:text-foreground transition-colors">Contact</a></li>
+                </ul>
+              </div>
+            </div>
+            
+            <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
+              <p>&copy; 2024 FindomCheck. All rights reserved. | Building trust in the BDSM community.</p>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </>
+  );
 }
