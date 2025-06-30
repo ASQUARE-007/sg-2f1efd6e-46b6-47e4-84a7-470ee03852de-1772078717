@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import Head from "next/head";
 import Header from "@/components/Header";
@@ -259,4 +258,13 @@ export default function VerificationPage() {
       </div>
     </>
   );
+}
+
+export async function getServerSideProps() {
+  // This function runs on the server for each request.
+  // By adding it, we switch the page from Static Generation to Server-Side Rendering.
+  // This helps prevent out-of-memory issues during the build process for complex pages.
+  return {
+    props: {},
+  };
 }
