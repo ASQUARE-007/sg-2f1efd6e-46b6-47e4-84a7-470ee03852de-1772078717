@@ -10,62 +10,16 @@ export type Json =
 export interface Database {
   public: {
     Tables: {
-      goddesses: {
-        Row: {
-          id: string
-          name: string
-          username: string
-          avatar_url: string | null
-          verified: boolean
-          rating: number | null
-          specialties: string[] | null
-          description: string | null
-          twitter_url: string | null
-          website_url: string | null
-          verified_at: string | null
-          created_at: string
-        }
-        Insert: {
-          id?: string
-          name: string
-          username: string
-          avatar_url?: string | null
-          verified?: boolean
-          rating?: number | null
-          specialties?: string[] | null
-          description?: string | null
-          twitter_url?: string | null
-          website_url?: string | null
-          verified_at?: string | null
-          created_at?: string
-        }
-        Update: {
-          id?: string
-          name?: string
-          username?: string
-          avatar_url?: string | null
-          verified?: boolean
-          rating?: number | null
-          specialties?: string[] | null
-          description?: string | null
-          twitter_url?: string | null
-          website_url?: string | null
-          verified_at?: string | null
-          created_at?: string
-        }
-      }
+      // Add your tables here
     }
     Views: {
-      [_ in never]: never
+      // Add your views here
     }
     Functions: {
-      [_ in never]: never
+      // Add your functions here
     }
     Enums: {
-      [_ in never]: never
-    }
-    CompositeTypes: {
-      [_ in never]: never
+      // Add your enums here
     }
   }
 }

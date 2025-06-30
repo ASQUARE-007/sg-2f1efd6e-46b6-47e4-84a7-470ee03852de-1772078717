@@ -1,63 +1,60 @@
 import React from "react";
 import Head from "next/head";
-import Link from "next/link";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
-import GoddessCard, { Goddess } from "@/components/GoddessCard";
+import GoddessCard from "@/components/GoddessCard";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Shield, Twitter, TrendingUp, Users } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
 
-const mockGoddesses: Goddess[] = [
+const mockGoddesses = [
   {
     id: "1",
-    name: "Goddess Aurora",
-    username: "goddess_aurora",
-    avatar_url: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
+    name: "Mistress Aria",
+    username: "mistress_aria",
+    avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
     verified: true,
     rating: 4.9,
     specialties: ["Financial Domination", "Humiliation", "Worship"],
-    description: "Experienced financial dominatrix with over 5 years in the lifestyle. Specializing in financial control and psychological domination.",
-    twitter_url: "https://twitter.com/goddess_aurora",
-    website_url: "https://goddessaurora.com",
-    verified_at: "2024-01-15T10:30:00Z"
+    description: "Experienced Goddess specializing in financial domination and psychological control. Serving devoted subs for over 5 years.",
+    twitterUrl: "https://twitter.com/mistress_aria",
+    websiteUrl: "https://mistressaria.com",
+    verifiedDate: "2024-01-15"
   },
   {
     id: "2",
-    name: "Mistress Raven",
-    username: "mistress_raven",
-    avatar_url: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face",
+    name: "Goddess Luna",
+    username: "goddess_luna",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face",
     verified: true,
     rating: 4.8,
-    specialties: ["Blackmail", "Findom", "Sissy Training"],
-    description: "Strict and demanding mistress who knows how to extract maximum tribute from devoted subs.",
-    twitter_url: "https://twitter.com/mistress_raven",
-    verified_at: "2024-02-20T14:15:00Z"
+    specialties: ["Femdom", "Sissy Training", "CBT"],
+    description: "Strict and demanding Goddess who knows how to break and rebuild her submissives into perfect servants.",
+    twitterUrl: "https://twitter.com/goddess_luna",
+    verifiedDate: "2024-02-20"
   },
   {
     id: "3",
-    name: "Princess Luna",
-    username: "princess_luna",
-    avatar_url: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face",
+    name: "Lady Victoria",
+    username: "lady_victoria",
+    avatar: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=400&h=400&fit=crop&crop=face",
     verified: true,
     rating: 4.7,
-    specialties: ["Worship", "Paypig Training", "Luxury Lifestyle"],
-    description: "Young princess who deserves to be spoiled. Expert in turning men into devoted paypigs.",
-    twitter_url: "https://twitter.com/princess_luna",
-    website_url: "https://princessluna.net",
-    verified_at: "2024-03-10T09:45:00Z"
+    specialties: ["Blackmail", "Findom", "Mind Control"],
+    description: "Sophisticated Goddess with a taste for the finer things in life. Your wallet will thank you for serving me.",
+    twitterUrl: "https://twitter.com/lady_victoria",
+    websiteUrl: "https://ladyvictoria.net",
+    verifiedDate: "2024-03-10"
   }
 ];
 
 export default function Home() {
-  const { t } = useLanguage();
-
   return (
     <>
       <Head>
-        <title>{t("meta.title")}</title>
-        <meta name="description" content={t("meta.description")} />
-        <meta name="keywords" content={t("meta.keywords")} />
+        <title>FindomCheck - Verified BDSM Goddesses Platform</title>
+        <meta name="description" content="The premier verification platform for BDSM Goddesses. Discover authentic, verified dominants who have been thoroughly vetted by our community." />
+        <meta name="keywords" content="BDSM, Findom, Goddess, Verification, Dominatrix, Femdom" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
       
@@ -71,15 +68,15 @@ export default function Home() {
             <div className="container">
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <h2 className="text-3xl font-bold mb-2">{t("home.featuredTitle")}</h2>
+                  <h2 className="text-3xl font-bold mb-2">Featured Verified Goddesses</h2>
                   <p className="text-muted-foreground">
-                    {t("home.featuredSubtitle")}
+                    Discover our most highly rated and recently verified Goddesses
                   </p>
                 </div>
                 
                 <Button variant="outline" className="gap-2">
                   <TrendingUp className="h-4 w-4" />
-                  {t("home.viewAll")}
+                  View All
                 </Button>
               </div>
               
@@ -94,45 +91,43 @@ export default function Home() {
           <section className="py-16">
             <div className="container">
               <div className="max-w-4xl mx-auto text-center">
-                <h2 className="text-3xl font-bold mb-6">{t("home.whyChooseTitle")}</h2>
+                <h2 className="text-3xl font-bold mb-6">Why Choose FindomCheck?</h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
                   <div className="p-6 rounded-lg bg-card border">
                     <Shield className="h-12 w-12 text-primary mx-auto mb-4" />
-                    <h3 className="text-xl font-semibold mb-3">{t("home.rigorousVerificationTitle")}</h3>
+                    <h3 className="text-xl font-semibold mb-3">Rigorous Verification</h3>
                     <p className="text-muted-foreground">
-                      {t("home.rigorousVerificationDesc")}
+                      Every Goddess undergoes our comprehensive verification process, 
+                      including identity confirmation and community validation.
                     </p>
                   </div>
                   
                   <div className="p-6 rounded-lg bg-card border">
                     <Users className="h-12 w-12 text-primary mx-auto mb-4" />
-                    <h3 className="text-xl font-semibold mb-3">{t("home.communityDrivenTitle")}</h3>
+                    <h3 className="text-xl font-semibold mb-3">Community Driven</h3>
                     <p className="text-muted-foreground">
-                      {t("home.communityDrivenDesc")}
+                      Our platform is built by and for the BDSM community, 
+                      ensuring authentic connections and experiences.
                     </p>
                   </div>
                 </div>
                 
                 <div className="bg-gradient-to-r from-pink-500/10 to-purple-500/10 rounded-lg p-8 border">
-                  <h3 className="text-2xl font-bold mb-4">{t("home.readyToVerifyTitle")}</h3>
+                  <h3 className="text-2xl font-bold mb-4">Ready to Get Verified?</h3>
                   <p className="text-muted-foreground mb-6">
-                    {t("home.readyToVerifyDesc")}
+                    Join our exclusive community of verified Goddesses and connect with devoted submissives.
                   </p>
                   
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <Button size="lg" className="gap-2" asChild>
-                      <Link href="/verification">
-                        <Shield className="h-5 w-5" />
-                        {t("header.applyVerification")}
-                      </Link>
+                    <Button size="lg" className="gap-2">
+                      <Shield className="h-5 w-5" />
+                      Apply for Verification
                     </Button>
                     
-                    <Button variant="outline" size="lg" className="gap-2" asChild>
-                      <a href="https://x.com/findomcheck" target="_blank" rel="noopener noreferrer">
-                        <Twitter className="h-5 w-5" />
-                        {t("home.contactOnX")}
-                      </a>
+                    <Button variant="outline" size="lg" className="gap-2">
+                      <Twitter className="h-5 w-5" />
+                      Contact on X
                     </Button>
                   </div>
                 </div>
@@ -150,52 +145,44 @@ export default function Home() {
                   <span className="text-xl font-bold gradient-text">FindomCheck</span>
                 </div>
                 <p className="text-muted-foreground mb-4">
-                  {t("footer.description")}
+                  The premier verification platform for BDSM Goddesses. 
+                  Building trust and authenticity in the community.
                 </p>
                 <div className="flex items-center gap-4">
                   <Button variant="outline" size="sm" className="gap-2" asChild>
                     <a href="https://x.com/findomcheck" target="_blank" rel="noopener noreferrer">
                       <Twitter className="h-4 w-4" />
-                      {t("header.followUs")}
+                      Follow Us
                     </a>
                   </Button>
                 </div>
               </div>
               
               <div>
-                <h4 className="font-semibold mb-4">{t("footer.platform")}</h4>
+                <h4 className="font-semibold mb-4">Platform</h4>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li><Link href="/goddesses" className="hover:text-foreground transition-colors">{t("footer.browseGoddesses")}</Link></li>
-                  <li><Link href="/verification" className="hover:text-foreground transition-colors">{t("header.getVerified")}</Link></li>
-                  <li><Link href="/about" className="hover:text-foreground transition-colors">{t("header.about")}</Link></li>
+                  <li><a href="/goddesses" className="hover:text-foreground transition-colors">Browse Goddesses</a></li>
+                  <li><a href="/verification" className="hover:text-foreground transition-colors">Get Verified</a></li>
+                  <li><a href="/about" className="hover:text-foreground transition-colors">About Us</a></li>
                 </ul>
               </div>
               
               <div>
-                <h4 className="font-semibold mb-4">{t("footer.support")}</h4>
+                <h4 className="font-semibold mb-4">Support</h4>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li><Link href="/help" className="hover:text-foreground transition-colors">{t("footer.helpCenter")}</Link></li>
-                  <li><Link href="/guidelines" className="hover:text-foreground transition-colors">{t("footer.communityGuidelines")}</Link></li>
-                  <li><Link href="/contact" className="hover:text-foreground transition-colors">{t("footer.contact")}</Link></li>
+                  <li><a href="/help" className="hover:text-foreground transition-colors">Help Center</a></li>
+                  <li><a href="/guidelines" className="hover:text-foreground transition-colors">Community Guidelines</a></li>
+                  <li><a href="/contact" className="hover:text-foreground transition-colors">Contact</a></li>
                 </ul>
               </div>
             </div>
             
             <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
-              <p>{t("footer.copyright")}</p>
+              <p>&copy; 2024 FindomCheck. All rights reserved. | Building trust in the BDSM community.</p>
             </div>
           </div>
         </footer>
       </div>
     </>
   );
-}
-
-export async function getServerSideProps() {
-  // This function runs on the server for each request.
-  // By adding it, we switch the page from Static Generation to Server-Side Rendering.
-  // This helps prevent out-of-memory issues during the build process for complex pages.
-  return {
-    props: {}, 
-  };
 }
