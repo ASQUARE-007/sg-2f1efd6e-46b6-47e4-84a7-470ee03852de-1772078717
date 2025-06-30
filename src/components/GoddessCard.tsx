@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Star } from "lucide-react";
 import { CheckCircle2, User, Globe } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import Image from "next/image";
 
 export interface Goddess {
   id: string;
@@ -29,9 +30,11 @@ export default function GoddessCard({ goddess }: GoddessCardProps) {
   return (
     <div className="bg-card border rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 transition-shadow duration-300 flex flex-col h-full">
       <div className="relative">
-        <img 
+        <Image 
           src={goddess.avatar_url}
           alt={`Avatar of ${goddess.name}`}
+          width={400}
+          height={192}
           className="w-full h-48 object-cover"
         />
         

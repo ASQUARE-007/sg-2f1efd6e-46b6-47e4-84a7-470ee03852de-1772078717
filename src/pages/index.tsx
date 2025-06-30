@@ -1,5 +1,7 @@
+
 import React from "react";
 import Head from "next/head";
+import Link from "next/link";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import GoddessCard, { Goddess } from "@/components/GoddessCard";
@@ -143,18 +145,18 @@ export default function Home({ goddesses }: HomeProps) {
               <div>
                 <h4 className="font-semibold mb-4">{t("footer.platform")}</h4>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li><a href="/goddesses" className="hover:text-foreground transition-colors">{t("footer.browseGoddesses")}</a></li>
-                  <li><a href="/verification" className="hover:text-foreground transition-colors">{t("header.getVerified")}</a></li>
-                  <li><a href="/about" className="hover:text-foreground transition-colors">{t("header.about")}</a></li>
+                  <li><Link href="/goddesses" className="hover:text-foreground transition-colors">{t("footer.browseGoddesses")}</Link></li>
+                  <li><Link href="/verification" className="hover:text-foreground transition-colors">{t("header.getVerified")}</Link></li>
+                  <li><Link href="/about" className="hover:text-foreground transition-colors">{t("header.about")}</Link></li>
                 </ul>
               </div>
               
               <div>
                 <h4 className="font-semibold mb-4">{t("footer.support")}</h4>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li><a href="/help" className="hover:text-foreground transition-colors">{t("footer.helpCenter")}</a></li>
-                  <li><a href="/guidelines" className="hover:text-foreground transition-colors">{t("footer.communityGuidelines")}</a></li>
-                  <li><a href="/contact" className="hover:text-foreground transition-colors">{t("footer.contact")}</a></li>
+                  <li><Link href="/help" className="hover:text-foreground transition-colors">{t("footer.helpCenter")}</Link></li>
+                  <li><Link href="/guidelines" className="hover:text-foreground transition-colors">{t("footer.communityGuidelines")}</Link></li>
+                  <li><Link href="/contact" className="hover:text-foreground transition-colors">{t("footer.contact")}</Link></li>
                 </ul>
               </div>
             </div>
