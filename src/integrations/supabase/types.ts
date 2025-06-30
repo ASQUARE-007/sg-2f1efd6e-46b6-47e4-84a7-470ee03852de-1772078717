@@ -7,26 +7,27 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[]
 
-export interface Database {
+export type Database = {
   public: {
     Tables: {
-      // eslint-disable-next-line @typescript-eslint/no-empty-object-type
       [key: string]: never
     }
     Views: {
-      // eslint-disable-next-line @typescript-eslint/no-empty-object-type
       [key: string]: never
     }
     Functions: {
-      // eslint-disable-next-line @typescript-eslint/no-empty-object-type
       [key: string]: never
     }
     Enums: {
-      // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+      [key: string]: never
+    }
+    CompositeTypes: {
       [key: string]: never
     }
   }
 }
+
+export type PublicSchema = Database[Extract<keyof Database, "public">]
 
 export type Tables<
   PublicTableNameOrOptions extends
