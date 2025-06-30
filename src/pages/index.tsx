@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import GoddessCard from "@/components/GoddessCard";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Shield, Twitter, TrendingUp, Users } from "lucide-react";
 
 const mockGoddesses = [

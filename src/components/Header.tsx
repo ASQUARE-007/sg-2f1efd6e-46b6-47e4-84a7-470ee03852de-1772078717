@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Shield, Twitter, Menu, Search } from "lucide-react";
 import Link from "next/link";
 

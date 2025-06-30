@@ -10,16 +10,20 @@ export type Json =
 export interface Database {
   public: {
     Tables: {
-      // Add your tables here
+      // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+      [key: string]: never
     }
     Views: {
-      // Add your views here
+      // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+      [key: string]: never
     }
     Functions: {
-      // Add your functions here
+      // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+      [key: string]: never
     }
     Enums: {
-      // Add your enums here
+      // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+      [key: string]: never
     }
   }
 }
